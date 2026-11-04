@@ -46,6 +46,18 @@ The declarations track **`Dataview` 0.5.68**, the latest `obsidian-dataview` rel
 - **`localforage` is declared.** `data-import/persister` uses the `LocalForage` type without importing it.
 - **Comment typos** are fixed, a superset of the ones 0.5.68 fixed.
 
+## See also
+
+[My other Obsidian resources](https://mnaoumov.dev/obsidian/)
+
+| Library | Features | How `@mnaoumov/obsidian-dataview` differs |
+| --- | --- | --- |
+| [`@enveloppe/obsidian-dataview`](https://www.npmjs.com/package/@enveloppe/obsidian-dataview) | A fork of `Dataview` published as a package; its `lib/**/*.d.ts` with relative imports; runtime `getAPI` and `isPluginEnabled`; tracks a 0.5.70 pre-release | Same goal as `@enveloppe/obsidian-dataview`: same declarations and helpers; adds: no dependency installed from git, `obsidian-typings` augmentation instead of redeclared `App` and `Editor` members, a declared `localforage`; omits: the 0.5.69 and 0.5.70 changes |
+| [`obsidian-dataview`](https://www.npmjs.com/package/obsidian-dataview) | `Dataview`'s own published `lib/**/*.d.ts`; runtime `getAPI` and `isPluginEnabled`; 0.5.68 | Replaces `obsidian-dataview`: same declarations and helpers; adds: imports that resolve in a consuming project, no dependency installed from git, `obsidian-typings` augmentation instead of redeclared `App` and `Editor` members, a declared `localforage` |
+| [`obsidian-dev-utils`](https://github.com/mnaoumov/obsidian-dev-utils) (my library) | Retired; carried these declarations as `obsidian-dev-utils/obsidian/@types/dataview`; `obsidian-dev-utils/obsidian/dataview` helpers such as `reloadCurrentFileCache` | Supersedes `obsidian-dev-utils`' copy: same declarations; adds: the five export names a lint autofix had renamed, restored; the 0.5.68 changes; runtime `getAPI` and `isPluginEnabled`; omits: the helper module |
+
+Last searched for similar libraries on 2026-11-04.
+
 ## Filing an issue (for AI agents and humans)
 
 Open issues through the [issue forms](https://github.com/mnaoumov/obsidian-dataview-types/issues/new/choose), not as blank issues.
