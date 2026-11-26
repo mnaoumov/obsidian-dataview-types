@@ -58,7 +58,7 @@ The declarations track **`Dataview` 0.5.70**, the latest `Dataview` release. The
 | [`obsidian-dataview`](https://www.npmjs.com/package/obsidian-dataview) | `Dataview`'s own published `lib/**/*.d.ts`; runtime `getAPI` and `isPluginEnabled`; 0.5.68 | Replaces `obsidian-dataview`: same declarations and helpers; adds: imports that resolve in a consuming project, no dependency installed from git, `obsidian-typings` augmentation instead of redeclared `App` and `Editor` members, a declared `localforage` |
 | [`obsidian-dev-utils`](https://github.com/mnaoumov/obsidian-dev-utils) (my library) | Retired; carried these declarations as `obsidian-dev-utils/obsidian/@types/dataview`; `obsidian-dev-utils/obsidian/dataview` helpers such as `reloadCurrentFileCache` | Supersedes `obsidian-dev-utils`' copy: same declarations; adds: the five export names a lint autofix had renamed, restored; the 0.5.68 changes; runtime `getAPI` and `isPluginEnabled`; omits: the helper module |
 
-Last searched for similar libraries on 2026-11-04.
+Last searched for similar libraries on 2026-11-26.
 
 ## Changelog
 
