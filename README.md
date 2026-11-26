@@ -1,5 +1,7 @@
 # @mnaoumov/obsidian-dataview
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![npm version](https://img.shields.io/npm/v/@mnaoumov/obsidian-dataview)](https://www.npmjs.com/package/@mnaoumov/obsidian-dataview) [![npm downloads](https://img.shields.io/npm/dm/@mnaoumov/obsidian-dataview)](https://www.npmjs.com/package/@mnaoumov/obsidian-dataview) [![CI](https://img.shields.io/github/actions/workflow/status/mnaoumov/obsidian-dataview-types/ci.yml?branch=main&label=CI)](https://github.com/mnaoumov/obsidian-dataview-types/actions/workflows/ci.yml) [![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/mnaoumov/obsidian-dataview-types) [![License](https://img.shields.io/github/license/mnaoumov/obsidian-dataview-types)](https://github.com/mnaoumov/obsidian-dataview-types/blob/main/LICENSE) [![Node.js](https://img.shields.io/node/v/@mnaoumov/obsidian-dataview)](https://nodejs.org/) [![Types](https://img.shields.io/npm/types/@mnaoumov/obsidian-dataview)](https://www.npmjs.com/package/@mnaoumov/obsidian-dataview)
+
 Working TypeScript types for the [Dataview](https://github.com/blacksmithgu/obsidian-dataview) plugin's API, plus its `getAPI` / `isPluginEnabled` helpers. It replaces the [`obsidian-dataview`](https://www.npmjs.com/package/obsidian-dataview) npm package, whose declarations do not compile in a consuming project.
 
 ## Installation
