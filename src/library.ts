@@ -68,6 +68,7 @@ const DATAVIEW_PLUGIN_ID = 'dataview';
  * `window.DataviewAPI` global `Dataview` installs.
  * @returns The `Dataview` API, or `undefined` while `Dataview` is not loaded.
  */
+// eslint-disable-next-line typescript-dev-toolkit/no-undefined-return-type -- Mirrors the `getAPI` of `obsidian-dataview`, which this package replaces.
 export function getAPI(app?: App): DataviewApi | undefined {
   return app ? app.plugins.plugins[DATAVIEW_PLUGIN_ID]?.api : window.DataviewAPI;
 }
