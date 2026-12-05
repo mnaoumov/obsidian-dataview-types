@@ -29,6 +29,13 @@
       "why": "Inherited compiler baseline from the initial package extraction; repository history records no specific incompatibility requiring 6.0.3. Retained pending validation of a compiler upgrade against the vendored declarations and better-typescript-lib.",
       "check": null,
       "manualCheck": "Try the latest TypeScript with a caret range, check the installed typescript-eslint and better-typescript-lib compatibility, and run npm run gate including both declaration validation configurations. Remove the exact pin if those checks pass."
+    },
+    "eslint-plugin-tsdoc": {
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/eslint-plugin-tsdoc/package.json','utf8')).dependencies['@typescript-eslint/utils'])\"",
+      "expect": "~8.56.0",
+      "manualCheck": "The check reads the @typescript-eslint/utils range eslint-plugin-tsdoc declares. When it admits a typescript-estree on minimatch 11 the override and this entry can go.",
+      "section": "overrides",
+      "why": "Clears minimatch GHSA-c859-jr93-m5j4: eslint-plugin-tsdoc pins @typescript-eslint/utils ~8.56.0, whose typescript-estree keeps minimatch 10, and minimatch has no 10.x fix. typescript-estree 8.56 calls only minimatch(filePath, pattern, { dot: true }), which minimatch 11 keeps."
     }
   }
 }
