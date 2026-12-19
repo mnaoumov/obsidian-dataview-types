@@ -19,21 +19,22 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
 
 - **A declaration names what `Dataview`'s runtime exports, exactly.** A lint autofix once renamed `object` / `number` / `string` / `any` to `$object` / ... in the obsidian-lib copy, which made the types describe members that do not exist. The vendored files are excluded from ESLint so that cannot recur, and none of the repo's renaming rules may be pointed at them.
 - **Moving to a new upstream version:** `npm pack obsidian-dataview@<version>` into a scratch folder, diff its `lib/**/*.d.ts` against the previous version's, and port the semantic changes by hand. Upstream's files cannot be copied over, because their imports are bare `baseUrl` paths that do not resolve. Then update the version named in the README.
+- **`preact` stays on the major `Dataview` bundles (10 today), whatever a dependency sweep offers.** The declarations name `preact` 10 types (`JSX.TargetedMouseEvent` in `ui/markdown.d.ts`), which preact 11 removed, so a sweep that floats it fails `build:compile`. `pinned-versions.json` holds the pin and re-checks it against `obsidian-dataview`'s own `preact` range: move the pin when upstream moves.
 - **The `PluginsPluginsRecord` augmentation in `typings/obsidian-ex.d.ts` applies here only because the program loads the ESM copy of `obsidian-typings`.** Do not put `@obsidian-typings/obsidian-public-latest` back into `compilerOptions.types` in `tsconfig.json`. On `node16` a `types` entry resolves under `require` and loads only the CommonJS copy, and the augmentation, written in this ES-module package, targets the ESM copy, so it merged into nothing and `getAPI` needed a type guard. `src/library.ts` loads the ESM copy with a `resolution-mode="import"` reference instead. `getAPI` reads `plugins.dataview?.api`, so it stops compiling if the augmentation stops landing. The two `tsconfig.validate-declarations*.json` configs keep the `types` entry: they only check that the published declarations resolve.
 
 ## Commands
 
 Every script is a thin entry point under `scripts/`, run with `jiti`, over the shared tooling in `@mnaoumov/typescript-dev-toolkit`.
 
-- `npm run gate` — **the branch gate: run it before committing.** It is the same code `npm run version` runs as its release preflight: the lockfile check, `format:check`, `spellcheck`, `lint:md`, `build`, `lint`, `find-overexposed`, `test:coverage`. CI (`.github/workflows/ci.yml`) runs the whole gate.
+- `npm run gate` — **the branch gate: run it before committing.** It is the same code `npm run release` runs as its release preflight: the lockfile check, `format:check`, `spellcheck`, `lint:md`, `build`, `lint`, `find-overexposed`, `test:coverage`. CI (`.github/workflows/ci.yml`) runs the whole gate.
 - `npm run build` — every `build:*` step this package defines, in order (`scripts/build.ts`).
 - `npm test` / `npm run test:coverage` — the unit tests; `test:coverage` holds all four thresholds at 100%.
 - `npm run lint` / `npm run lint:fix`, `npm run lint:md`, `npm run format`, `npm run spellcheck` — ESLint, markdownlint (every paragraph is one physical line), dprint and cspell.
-- `npm run version '--' <type>` — the release. Quote the `--` in PowerShell.
+- `npm run release '--' <type>` — the release. Quote the `--` in PowerShell.
 
 ## Releasing
 
-`npm run version '--' <patch|minor|major>` runs the gate, bumps the version, writes `CHANGELOG.md`, commits, tags, pushes and creates the GitHub release. Publishing the release triggers `.github/workflows/publish-npm.yml`, which builds and packs the package in a read-only job and publishes the tarball from a second job that runs no install, through npm trusted publishing (OIDC): no npm token exists anywhere. The package's trusted publisher on npmjs.com names this repository and `publish-npm.yml`; renaming the workflow breaks publishing until that setting matches.
+`npm run release '--' <patch|minor|major>` runs the gate, bumps the version, writes `CHANGELOG.md`, commits, tags, pushes and creates the GitHub release. Publishing the release triggers `.github/workflows/publish-npm.yml`, which builds and packs the package in a read-only job and publishes the tarball from a second job that runs no install, through npm trusted publishing (OIDC): no npm token exists anywhere. The package's trusted publisher on npmjs.com names this repository and `publish-npm.yml`; renaming the workflow breaks publishing until that setting matches.
 
 ## Commits
 
