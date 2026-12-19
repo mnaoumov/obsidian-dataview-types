@@ -36,6 +36,12 @@
       "manualCheck": "The check reads the @typescript-eslint/utils range eslint-plugin-tsdoc declares. When it admits a typescript-estree on minimatch 11 the override and this entry can go.",
       "section": "overrides",
       "why": "Clears minimatch GHSA-c859-jr93-m5j4: eslint-plugin-tsdoc pins @typescript-eslint/utils ~8.56.0, whose typescript-estree keeps minimatch 10, and minimatch has no 10.x fix. typescript-estree 8.56 calls only minimatch(filePath, pattern, { dot: true }), which minimatch 11 keeps."
+    },
+    "preact": {
+      "section": "dependencies",
+      "why": "The vendored declarations describe Dataview's runtime, which bundles preact 10 (obsidian-dataview declares preact ^10.6.5). preact 11 drops JSX.TargetedMouseEvent, which src/@types/ui/markdown.d.ts names, so the package must keep resolving the 10 line its declarations were written against.",
+      "check": "npm view obsidian-dataview@latest dependencies.preact",
+      "expect": "^10.6.5"
     }
   }
 }
