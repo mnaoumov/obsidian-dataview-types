@@ -78,7 +78,7 @@
     "test": "jiti scripts/test.ts",
     "test:coverage": "jiti scripts/test-coverage.ts",
     "test:watch": "jiti scripts/test-watch.ts",
-    "version": "jiti scripts/version.ts"
+    "release": "jiti scripts/version.ts"
   },
   "overrides": {
     "@vitest/coverage-v8": "$@vitest/coverage-v8",
