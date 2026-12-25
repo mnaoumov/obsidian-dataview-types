@@ -24,7 +24,7 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
 
 ## Commands
 
-Every script is a thin entry point under `scripts/`, run with `jiti`, over the shared tooling in `@mnaoumov/typescript-dev-toolkit`.
+Every script is a thin entry point under `scripts/`, run with plain `node`, over the shared tooling in `@mnaoumov/typescript-dev-toolkit`.
 
 - `npm run gate` — **the branch gate: run it before committing.** It is the same code `npm run release` runs as its release preflight: the lockfile check, `format:check`, `spellcheck`, `lint:md`, `build`, `lint`, `find-overexposed`, `test:coverage`. CI (`.github/workflows/ci.yml`) runs the whole gate.
 - `npm run build` — every `build:*` step this package defines, in order (`scripts/build.ts`).
